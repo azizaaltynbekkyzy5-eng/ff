@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Байхан Кафе - Үй сыяктуу жылуу</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #faf9f6;
+            --surface: #ffffff;
+            --text: #111827;
+            --text-muted: #6b7280;
+            --primary: #c47a4a;
+            --primary-hover: #a86235;
+            --accent: #2d3436;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark-mode {
+            --bg: #0b0b0c;
+            --surface: #161618;
+            --text: #e5e5e5;
+            --text-muted: #9ca3af;
+            --primary: #d98a5c;
+            --primary-hover: #c47a4a;
+            --accent: #000000;
+            --glass: rgba(22, 22, 24, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle, .cart-btn, .admin-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover, .cart-btn:hover, .admin-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: rotate(360deg);
+        }
+
+        .cart-btn { position: relative; }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 20px); }
+        }
+
+        #home h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        #home p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(196, 122, 74, 0.4);
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(196, 122, 74, 0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Menu Tabs */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 32px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(196, 122, 74, 0.3);
+        }
+
+        .menu-category {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-category.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover img { transform: scale(1.08); }
+
+        .menu-content { padding: 1.8rem; }
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-content h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.4rem;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .menu-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-box {
+            background: var(--glass);
+            padding: 1rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            margin-top: 1rem;
+        }
+
+        .recipe-box h4 {
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .recipe-box ul {
+            margin-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .recipe-box li { margin-bottom: 0.3rem; }
+
+        .add-to-cart {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 14px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 250px;
+        }
+
+        .about-img:nth-child(2) { margin-top: 3rem; }
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-img:hover img { transform: scale(1.1); }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .about-text p { margin-bottom: 1.5rem; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .reservation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--glass);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(196, 122, 74, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Live Chat */
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chat-button {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #e87b4f);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 25px rgba(196, 122, 74, 0.5);
+            transition: var(--transition);
+            animation: pulse 2.5s infinite;
+        }
+
+        .chat-button:hover { transform: scale(1.1); }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(196, 122, 74, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(196, 122, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(196, 122, 74, 0); }
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .chat-window.active { display: flex; }
+
+        .chat-header {
+            background: var(--primary);
+            color: #fff;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 { font-size: 1.1rem; }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.2rem;
+            overflow-y: auto;
+            background: var(--glass);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            font-size: 0.95rem;
+        }
+
+        .message.bot {
+            background: var(--surface);
+            color: var(--text);
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--glass-border);
+            border-radius: 25px;
+            background: var(--glass);
+            color: var(--text);
+            outline: none;
+        }
+
+        .chat-input button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-input button:hover { background: var(--primary-hover); }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 { margin: 0; font-size: 1.5rem; }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover { background: var(--glass); }
+
+        .modal-body { padding: 1.5rem; }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { margin-bottom: 0.3rem; }
+        .cart-item-info p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .remove-item {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover { transform: scale(1.1); }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: #22c55e;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover { background: #16a34a; transform: translateY(-2px); }
+
+        /* Receipt */
+        .receipt {
+            background: #fff;
+            color: #000;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed #000;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .receipt-header h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+        .receipt-items { margin-bottom: 1rem; }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .receipt-total {
+            border-top: 2px dashed #000;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .print-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active { display: block; }
+
+        .admin-header {
+            background: var(--surface);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .admin-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .admin-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .order-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .order-item {
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .order-item h4 { margin-bottom: 0.5rem; }
+        .order-item p { font-size: 0.9rem; color: var(--text-muted); }
+
+        .close-admin {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .floating-order {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), #e87b4f);
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 8px 30px rgba(196, 122, 74, 0.5);
+            border: none;
+            cursor: pointer;
+            z-index: 998;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            animation: pulse 2.5s infinite;
+        }
+
+        .floating-order:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 12px 35px rgba(196, 122, 74, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            background: var(--surface);
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+            color: var(--text-muted);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+            .chat-window { width: 90vw; right: -20px; }
+            section { padding: 80px 4% 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">☕ Байхан</div>
+            <ul class="nav-links">
+                <li><a href="#home">Башкы бет</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#about">Биз жөнүндө</a></li>
+                <li><a href="#reservation">Брондоо</a></li>
+                <li><a href="#location">Геолокация</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="Теманы алмаштыруу">🌙</button>
+                <button class="cart-btn" id="cartBtn" title="Себет">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="admin-btn" id="adminBtn" title="Админ панель">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1>Байхан Кафеге Кош Келиңиз!</h1>
+        <p>Даамдуу тамак-аш, сапаттуу кофе жана жылуу атмосфера. Сиздин эс алууңуз үчүн идеалдуу жай.</p>
+        <a href="#menu" class="btn-primary">Менюну көрүү <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <section id="menu" class="reveal">
+        <h2>📋 Биздин Меню</h2>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" data-category="fastfood">
+                <i class="fas fa-hamburger"></i> Фаст-фуд
+            </button>
+            <button class="tab-btn" data-category="food">
+                <i class="fas fa-utensils"></i> Тамак-аш
+            </button>
+            <button class="tab-btn" data-category="dessert">
+                <i class="fas fa-ice-cream"></i> Десерттер
+            </button>
+            <button class="tab-btn" data-category="drinks">
+                <i class="fas fa-coffee"></i> Суусундуктар
+            </button>
+        </div>
+
+        <div id="fastfood" class="menu-category active">
+        </div>
+
+        <div id="food" class="menu-category">
+        </div>
+
+        <div id="dessert" class="menu-category">
+        </div>
+
+        <div id="drinks" class="menu-category">
+
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <h2> Биз жөнүндө</h2>
+        <div class="about-grid">
+            <div class="about-images">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" alt="Кафе интерьер">
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Кофе даярдоо">
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=80" alt="Тамак">
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=600&q=80" alt="Команда">
+                </div>
+            </div>
+            <div class="about-text">
+                <p>Байхан кафе 2020-жылы ачылган. Биздин максат – конокторго жогорку сапаттагы кофе жана тамак-аш сунуштоо менен бирге, үй сыяктуу жылуу атмосфера түзүү.</p>
+                <p>Бардык ингредиенттерибиз жергиликтүү фермерлерден жана ишенимдүү жеткирүүчүлөрдөн алынат. Биздин баристалар өз ишинин чеберлери.</p>
+                <p>Ар бир тамак-аш жана суусундук жогорку сапаттагы ингредиенттерден, таза жана гигиеналык шартта даярдалат.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">4+</span>
+                        <span class="stat-label">Жыл тажрыйба</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">40+</span>
+                        <span class="stat-label">Меню позициялары</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10000+</span>
+                        <span class="stat-label">Канааттанган кардарлар</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="reveal">
+        <h2>📅 Стол брондоо</h2>
+        <div class="reservation-container">
+            <form id="reservationForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Атыңыз *</label>
+                        <input type="text" required placeholder="Аты-жөнүңүз">
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" required placeholder="+996 ___ ___ ___">
+                    </div>
+                    <div class="form-group">
+                        <label>Күнү *</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Убакыт *</label>
+                        <input type="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Адам саны *</label>
+                        <select required>
+                            <option value="">Тандаңыз</option>
+                            <option value="1">1 адам</option>
+                            <option value="2">2 адам</option>
+                            <option value="3">3 адам</option>
+                            <option value="4">4 адам</option>
+                            <option value="5+">5+ адам</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Столдун түрү</label>
+                        <select>
+                            <option value="standard">Кадыресе</option>
+                            <option value="vip">VIP</option>
+                            <option value="terrace">Терраса</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Кошумча талаптар</label>
+                        <textarea rows="3" placeholder="Өзгөчө суроо-талаптарыңыз болсо жазыңыз..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Брондоо</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="reveal">
+        <h2>📍 Геолокация</h2>
+       <div class="map-container">
+    <iframe 
+        src="https://www.openstreetmap.org/export/embed.html?bbox=72.8200,40.6100,72.8350,40.6200&layer=mapnik&marker=40.6133,72.8267" 
+        allowfullscreen 
+        loading="lazy"
+        style="border: 1px solid #ccc; width: 100%; height: 400px;">
+    </iframe>
+    <br>
+    <small>
+        <a href="https://www.openstreetmap.org/?mlat=40.6133&mlon=72.8267#map=16/40.6133/72.8267" 
+           target="_blank">
+            Байхан кафе, Кашкар-Кыштак чоң картада көрүү
+        </a>
+    </small>
+</div>
+        <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Дарегибиз</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 0.5rem;"><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> Ош ш.,1-2-кабат</p>
+            <p style="color: var(--text-muted);"><i class="fas fa-clock" style="margin-right: 10px;"></i> Иш убактысы: 08:00 - 23:00 (күн сайын)</p>
+        </div>
+    </section>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3><i class="fas fa-comments"></i> Онлайн колдоо</h3>
+                <button class="close-chat" id="closeChat">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">Саламатсызбы! 👋 Сизге кандай жардам бере алабыз?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Сурооңузду жазыңыз...">
+                <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="chat-button" id="chatButton">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Сиздин заказыңыз</h2>
+                <button class="close-modal" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <!-- Cart items will be here -->
+            </div>
+            <div class="modal-body" id="cartTotalSection" style="display: none;">
+                <div class="cart-total">
+                    <span>Жалпы:</span>
+                    <span id="cartTotal">0 сом</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    <i class="fas fa-credit-card"></i> Төлөө жана чек алуу
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-receipt"></i> Чек</h2>
+                <button class="close-modal" id="closeReceipt">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="receipt" id="receiptContent">
+                    <!-- Receipt will be generated here -->
+                </div>
+                <button class="print-btn" onclick="window.print()">
+                    <i class="fas fa-print"></i> Басып чыгаруу
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-cog"></i> Админ панель</h2>
+            <button class="close-admin" id="closeAdmin">Чыгуу</button>
+        </div>
+        <div class="admin-content">
+            <h3>Заказдар</h3>
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3><i class="fas fa-clipboard-list"></i> Активдүү заказдар</h3>
+                    <div class="order-list" id="adminOrders">
+                        <p style="color: var(--text-muted);">Азырынча заказдар жок</p>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <h3><i class="fas fa-calendar"></i> Брондор</h3>
+                    <div class="order-list" id="adminReservations">
+                        <p style="color: var(--text-muted);">Азырынча брондор жок</p>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <h3><i class="fas fa-chart-line"></i> Статистика</h3>
+                    <p>Бүгүнкү заказдар: <strong id="todayOrders">0</strong></p>
+                    <p>Бүгүнкү киреше: <strong id="todayRevenue">0 сом</strong></p>
+                    <p>Орточо чек: <strong id="avgCheck">0 сом</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Order Button -->
+    <button class="floating-order" id="floatingOrder">
+        <i class="fas fa-shopping-bag"></i> <span id="orderTotal">0 сом</span>
+    </button>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2024 Байхан Кафе. Бардык укуктар корголгон.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">📞 +996 706820707 | 📧 info@bayhancafe.kg</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Data
+        const menuData = {
+            fastfood: [
+                { id: 1, name: "Чизбургер", price: 350, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80", desc: "Эт котлети, чеддер сыры, помидор", recipe: ["Булка - 1 даана", "Говядина котлет - 150г", "Чеддер сыры - 50г", "Помидор, салат", "Кетчуп, майонез"] },
+                { id: 2, name: "Пицца Маргарита", price: 450, img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80", desc: "Классикалык италиялык пицца", recipe: ["Камыр - 300г", "Помидор соусу - 100г", "Моцарелла - 150г", "Жаңы базилик", "Зайтун майы"] },
+                { id: 3, name: "Картошка Фри", price: 180, img: "https://eco-buffet.com/wp-content/uploads/2024/04/kartofel-fry.jpg", desc: "Куркумдагы картошка", recipe: ["Картошка - 300г", "Өсүмдүк майы", "Тузу, кара мурч", "Паприка", "180°C 15 мүнөт"] },
+                { id: 4, name: "Клуб Сэндвич", price: 320, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80", desc: "Үч катмарлуу сандвич", recipe: ["Тост булкасы - 3 тилим", "Тоок эти - 100г", "Бекон - 50г", "Помидор, салат", "Жумуртка"] },
+                { id: 5, name: "Криспи Чикен", price: 380, img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80", desc: "Куркумдагы тоок эти", recipe: ["Тоок эти - 250г", "Ун - 100г", "Жумуртка - 1 даана", "Панировка", "Майда кууруу"] },
+                { id: 6, name: "Хот-Дог", price: 220, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80", desc: "Классикалык хот-дог", recipe: ["Сосиска - 2 даана", "Хот-дог булкасы", "Кычыткан капуста", "Кетчуп, горчица", "Кызыл пияз"] },
+                { id: 7, name: "Наггетс", price: 280, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMigtFe8ha-OeBAELfPhndsSVLiLxZDWJ91w&s", desc: "Тоок эти наггетс", recipe: ["Тоок филе - 300г", "Ун, жумуртка", "Панировка", "Тузу, мурч", "Майда кууруу"] },
+                { id: 8, name: "Шаурма", price: 320, img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80", desc: "Тоок эти шаурма", recipe: ["Лаваш - 1 даана", "Тоок эти - 150г", "Капуста, помидор", "Кыяр", "Соус"] },
+                { id: 9, name: "Бургер Чикен", price: 330, img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80", desc: "Тоок эти бургер", recipe: ["Булка", "Тоок котлет - 150г", "Салат, помидор", "Майонез", "Кызыл пияз"] },
+                { id: 10, name: "Луковые кольца", price: 200, img: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=600&q=80", desc: "Пияз шакектери", recipe: ["Пияз - 2 даана", "Ун, жумуртка", "Панировка", "Тузу", "Кууруу"] }
+            ],
+            food: [
+                { id: 11, name: "Цезарь Салаты", price: 380, img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80", desc: "Тоок эти менен", recipe: ["Айсберг салаты - 150г", "Гриль тоок эти - 120г", "Пармезан - 40г", "Гренки - 50г", "Цезарь соусу"] },
+                { id: 12, name: "Паста Карбонара", price: 420, img: "https://www.russianfood.com/dycontent/images_upl/229/big_228279.jpg", desc: "Италиялык спагетти", recipe: ["Спагетти - 200г", "Бекон - 100г", "Жумуртка - 2 даана", "Пармезан - 50г", "Каймак - 100мл"] },
+                { id: 13, name: "Говядина Стейк", price: 650, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80", desc: "Грильде бышырылган", recipe: ["Говядина рибай - 250г", "Зайтун майы", "Туз, кара мурч", "Розмарин", "Сарымсак - 2 тиш"] },
+                { id: 14, name: "Лосось Гриль", price: 580, img: "https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=600&q=80", desc: "Лимон менен", recipe: ["Лосось филе - 200г", "Лимон ширеси", "Зайтун майы", "Укроп", "Спаржа"] },
+                { id: 15, name: "Грек Салаты", price: 320, img: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80", desc: "Фета сыры менен", recipe: ["Помидор - 150г", "Кыяр - 100г", "Кызыл пияз - 50г", "Фета сыры - 80г", "Зайтун - 50г"] },
+                { id: 16, name: "Плов", price: 380, img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80", desc: "Узбек плову", recipe: ["Күрүч - 200г", "Кой эти - 150г", "Сабыз", "Пияз", "Зира, барбарис"] },
+                { id: 17, name: "Лагман", price: 350, img: "https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?auto=format&fit=crop&w=600&q=80", desc: "Үй лагманы", recipe: ["Кол жуурма - 200г", "Эт - 100г", "Сабыз, болгар калемпири", "Помидор", "Зелень"] },
+                { id: 18, name: "Манты", price: 320, img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80", desc: "Бууга бышырылган", recipe: ["Камыр", "Кой эти - 150г", "Пияз", "Кара мурч", "Зира"] },
+                { id: 19, name: "Шашлык", price: 450, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80", desc: "Кой эти шашлык", recipe: ["Кой эти - 250г", "Пияз", "Тузу, мурч", "Зира", "Гриль"] },
+                { id: 20, name: "Куурулган картошка", price: 220, img: "https://images.gastronom.ru/4bcb5DsTuToVt-5jSgaOitHpZC0TwVMM081trp-27HM/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2EzYmYwOGNkLTViZmQtNDhhMS04OGVhLTUwMjA0MjQ2ZmJlYS5qcGc.webp", desc: "Эт менен", recipe: ["Картошка - 250г", "Эт - 100г", "Пияз", "Өсүмдүк майы", "Жашылдыктар"] }
+            ],
+            dessert: [
+                { id: 21, name: "Чизкейк", price: 250, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsDDbVRH557PNcCyNGZEN-BAxbvSi-ToCatw&s", desc: "Нью-Йорк чизкейки", recipe: ["Крем сыр - 300г", "Кант - 100г", "Жумуртка - 3 даана", "Печенье - 200г", "Сары май - 100г"] },
+                { id: 22, name: "Тирамису", price: 280, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80", desc: "Италиялык десерт", recipe: ["Маскарпоне - 250г", "Кофе - 200мл", "Савоярди печеньеси", "Какао порошогу", "Жумуртка"] },
+                { id: 23, name: "Круассан", price: 120, img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", desc: "Жаңы бышырылган", recipe: ["Ун - 500г", "Сары май - 250г", "Сүт - 200мл", "Ачыткы - 10г", "Кант - 50г"] },
+                { id: 24, name: "Пончик", price: 100, img: "https://png.pngtree.com/background/20250205/original/pngtree-chocolate-frosted-donut-with-sprinkles-picture-image_15951946.jpg", desc: "Шоколаддуу глазурь", recipe: ["Ун - 300г", "Сүт - 150мл", "Жумуртка - 2 даана", "Кант", "Шоколад"] },
+                { id: 25, name: "Мороженое", price: 150, img: "https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=600&q=80", desc: "Үч шарик", recipe: ["Сүт - 500мл", "Каймак - 200мл", "Кант - 150г", "Ваниль", "Жемиштер"] },
+                { id: 26, name: "Панкейк", price: 220, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpe0EgVbf63e1fG1neBsKQVXajVhJqxyXq-g&s", desc: "Сүт менен", recipe: ["Ун - 200г", "Сүт - 250мл", "Жумуртка - 2 даана", "Кант", "Бал"] },
+                { id: 27, name: "Вафли", price: 200, img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=80", desc: "Мороженое менен", recipe: ["Ун - 250г", "Сүт - 200мл", "Жумуртка - 2 даана", "Сары май", "Кант"] },
+                { id: 28, name: "Торт", price: 350, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80", desc: "Шоколаддуу торт", recipe: ["Ун - 300г", "Какао - 50г", "Жумуртка - 4 даана", "Кант", "Шоколад креми"] },
+                { id: 29, name: "Эклэр", price: 180, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80", desc: "Кремдүү", recipe: ["Ун - 150г", "Сары май - 100г", "Жумуртка - 4 даана", "Крем", "Шоколад"] },
+                { id: 30, name: "Печенье", price: 80, img: "https://i.ytimg.com/vi/Jd-z5J9BXtA/maxresdefault.jpg", desc: "Үй печеньеси", recipe: ["Ун - 300г", "Сары май - 150г", "Кант - 100г", "Жумуртка - 1 даана", "Ваниль"] }
+            ],
+            drinks: [
+                { id: 31, name: "Капучино", price: 180, img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", desc: "Италиялык классика", recipe: ["Эспрессо - 30 мл", "Сүт - 150 мл", "Сүт көбүгү - 30 мл", "Какао порошогу"] },
+                { id: 32, name: "Латте", price: 200, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80", desc: "Сүттүү кофе", recipe: ["Эспрессо - 30 мл", "Сүт - 200 мл", "Жеңил сүт көбүгү", "Ваниль сиробу"] },
+                { id: 33, name: "Американо", price: 150, img: "https://coffe-spb.ru/img/cms/americano.jpg", desc: "Күчтүү кара кофе", recipe: ["Эспрессо - 60 мл", "Ысык суу - 120 мл", "Кант (тандоо боюнча)"] },
+                { id: 34, name: "Апельсин Фреш", price: 220, img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80", desc: "Таза апельсин ширеси", recipe: ["Апельсин - 4 даана", "Муз кубиктери", "Мята жалбырагы", "Апельсин тилими"] },
+                { id: 35, name: "Ягодный Смузи", price: 250, img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80", desc: "Витаминдүү микс", recipe: ["Кулпунай - 100г", "Черника - 50г", "Банан - 1 даана", "Йогурт - 150мл", "Бал - 1 аш кашык"] },
+                { id: 36, name: "Жашыл Чай", price: 120, img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80", desc: "Жапониялык сенча", recipe: ["Жашыл чай - 5г", "Суу (80°C) - 250мл", "Лимон тилими", "Бал"] },
+                { id: 37, name: "Карамель Маккиато", price: 220, img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80", desc: "Карамель сиробу менен", recipe: ["Эспрессо - 30 мл", "Сүт - 180 мл", "Карамель сиробу - 30 мл", "Көбүк"] },
+                { id: 38, name: "Лимонад", price: 180, img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80", desc: "Үй лимонады", recipe: ["Лимон - 2 даана", "Суу - 500мл", "Кант - 100г", "Мята", "Муз"] },
+                { id: 39, name: "Шоколад", price: 200, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80", desc: "Ысык шоколад", recipe: ["Сүт - 250мл", "Шоколад - 50г", "Кант", "Каймак", "Маршмеллоу"] },
+                { id: 40, name: "Мокко", price: 230, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80", desc: "Кофе шоколад менен", recipe: ["Эспрессо - 30 мл", "Шоколад сиробу - 30 мл", "Сүт - 150 мл", "Көбүк"] }
+            ]
+        };
+
+        // State
+        let cart = [];
+        let orders = [];
+        let reservations = [];
+        let totalRevenue = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            setupEventListeners();
+            loadTheme();
+        });
+
+        // Render Menu
+        function renderMenu() {
+            Object.keys(menuData).forEach(category => {
+                const container = document.getElementById(category);
+                container.innerHTML = menuData[category].map(item => `
+                    <div class="menu-card">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="menu-content">
+                            <div class="menu-header">
+                                <h3>${item.name}</h3>
+                                <span class="price">${item.price} сом</span>
+                            </div>
+                            <p>${item.desc}</p>
+                            <div class="recipe-box">
+                                <h4><i class="fas fa-book-open"></i> Рецет:</h4>
+                                <ul>
+                                    ${item.recipe.map(r => `<li>${r}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart(${item.id}, '${category}')">
+                                <i class="fas fa-cart-plus"></i> Себетке кошуу
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Theme Toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Menu Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+                    
+                    e.target.closest('.tab-btn').classList.add('active');
+                    document.getElementById(e.target.closest('.tab-btn').dataset.category).classList.add('active');
+                });
+            });
+
+            // Cart
+            document.getElementById('cartBtn').addEventListener('click', openCart);
+            document.getElementById('closeCart').addEventListener('click', closeCart);
+            document.getElementById('floatingOrder').addEventListener('click', openCart);
+            
+            // Checkout
+            document.getElementById('checkoutBtn').addEventListener('click', checkout);
+            
+            // Receipt
+            document.getElementById('closeReceipt').addEventListener('click', () => {
+                document.getElementById('receiptModal').classList.remove('active');
+            });
+
+            // Chat
+            document.getElementById('chatButton').addEventListener('click', () => {
+                document.getElementById('chatWindow').classList.toggle('active');
+            });
+            
+            document.getElementById('closeChat').addEventListener('click', () => {
+                document.getElementById('chatWindow').classList.remove('active');
+            });
+            
+            document.getElementById('sendChat').addEventListener('click', sendChat);
+            document.getElementById('chatInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendChat();
+            });
+
+            // Reservation
+            document.getElementById('reservationForm').addEventListener('submit', handleReservation);
+
+            // Admin
+            document.getElementById('adminBtn').addEventListener('click', () => {
+                document.getElementById('adminPanel').classList.add('active');
+                updateAdminPanel();
+            });
+            
+            document.getElementById('closeAdmin').addEventListener('click', () => {
+                document.getElementById('adminPanel').classList.remove('active');
+            });
+
+            // Scroll Reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Add to Cart
+        function addToCart(id, category) {
+            const item = menuData[category].find(i => i.id === id);
+            const existingItem = cart.find(i => i.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            updateCart();
+            
+            // Animation
+            const btn = event.target.closest('.add-to-cart');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Кошулду!';
+            btn.style.background = '#22c55e';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 1500);
+        }
+
+        // Update Cart
+        function updateCart() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('orderTotal').textContent = `${total} сом`;
+            
+            const cartItems = document.getElementById('cartItems');
+            const cartTotalSection = document.getElementById('cartTotalSection');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 2rem;">Себетиңиз бош</p>';
+                cartTotalSection.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.price} сом x ${item.quantity}</p>
+                        </div>
+                        <div class="cart-item-price">${item.price * item.quantity} сом</div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+                cartTotalSection.style.display = 'block';
+                document.getElementById('cartTotal').textContent = `${total} сом`;
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        // Open/Close Cart
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+            updateCart();
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderNumber = 'ORD-' + Date.now();
+            const date = new Date().toLocaleString('ky-KG');
+            
+            // Generate Receipt
+            const receiptContent = document.getElementById('receiptContent');
+            receiptContent.innerHTML = `
+                <div class="receipt-header">
+                    <h2>☕ БАЙХАН КАФЕ</h2>
+                    <p>Чек № ${orderNumber}</p>
+                    <p>${date}</p>
+                </div>
+                <div class="receipt-items">
+                    ${cart.map(item => `
+                        <div class="receipt-item">
+                            <span>${item.name} x${item.quantity}</span>
+                            <span>${item.price * item.quantity} сом</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="receipt-total">
+                    Жалпы: ${total} сом
+                </div>
+                <div class="receipt-footer">
+                    <p>Рахмат, кайра келиңиз!</p>
+                    <p>📞 +996 706820707</p>
+                </div>
+            `;
+            
+            // Save order
+            orders.push({
+                number: orderNumber,
+                items: [...cart],
+                total: total,
+                date: date,
+                status: 'completed'
+            });
+            
+            totalRevenue += total;
+            
+            // Show receipt
+            document.getElementById('receiptModal').classList.add('active');
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            closeCart();
+            
+            // Notification
+            alert('Заказыңыз кабыл алынды! Чекти басып чыгарсаңыз болот.');
+        }
+
+        // Reservation
+        function handleReservation(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const reservation = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                people: formData.get('people'),
+                tableType: formData.get('tableType'),
+                notes: formData.get('notes')
+            };
+            
+            reservations.push(reservation);
+            
+            alert(`Столуңуз ийгиликтүү брондолду!\n\nАты: ${reservation.name}\nКүнү: ${reservation.date}\nУбакыт: ${reservation.time}\nАдам саны: ${reservation.people}`);
+            
+            e.target.reset();
+        }
+
+        // Chat
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // User message
+            messagesContainer.innerHTML += `
+                <div class="message user">${message}</div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Bot response
+            setTimeout(() => {
+                const responses = [
+                    "Саламатсызбы! Сизге кандай жардам бере алабыз?",
+                    "Биздин меню менен таанышып чыктыңызбы?",
+                    "Заказ берүү үчүн себетке тамактарды кошсоңуз болот.",
+                    "Биз 08:00дөн 23:00гө чейин иштейбиз.",
+                    "Суроолоруңуз болсо, тартынбай бериңиз!"
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                
+                messagesContainer.innerHTML += `
+                    <div class="message bot">${randomResponse}</div>
+                `;
+                
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+
+
+        function updateAdminPanel() {
+            const adminOrders = document.getElementById('adminOrders');
+            const adminReservations = document.getElementById('adminReservations');
+
+            if (orders.length === 0) {
+                adminOrders.innerHTML = '<p style="color: var(--text-muted);">Азырынча заказдар жок</p>';
+            } else {
+                adminOrders.innerHTML = orders.map(order => `
+                    <div class="order-item">
+                        <h4>Заказ № ${order.number}</h4>
+                        <p>${order.items.map(i => `${i.name} x${i.quantity}`).join(', ')}</p>
+                        <p><strong>${order.total} сом</strong> - ${order.date}</p>
+                    </div>
+                `).join('');
+            }
+
+            if (reservations.length === 0) {
+                adminReservations.innerHTML = '<p style="color: var(--text-muted);">Азырынча брондор жок</p>';
+            } else {
+                adminReservations.innerHTML = reservations.map(res => `
+                    <div class="order-item">
+                        <h4>${res.name} - ${res.phone}</h4>
+                        <p>Күнү: ${res.date}, Убакыт: ${res.time}</p>
+                        <p>Адам саны: ${res.people}, Стол: ${res.tableType}</p>
+                    </div>
+                `).join('');
+            }
+            
+            // Stats
+            document.getElementById('todayOrders').textContent = orders.length;
+            document.getElementById('todayRevenue').textContent = `${totalRevenue} сом`;
+            document.getElementById('avgCheck').textContent = orders.length ? `${Math.round(totalRevenue / orders.length)} сом` : '0 сом';
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        function loadTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
